@@ -1,0 +1,49 @@
+# IMDB Sentiment Analysis
+
+This project focuses on building a sentiment analysis classifier for movie reviews from the IMDB dataset. The goal is to predict whether a given review expresses a positive or negative sentiment using a Multi-Layer Perceptron (MLP) neural network.
+
+## Dataset
+The dataset used is the IMDB Movie Reviews dataset, which contains 50,000 labeled reviews equally split between positive and negative sentiments.
+
+## Feature Engineering
+Instead of using raw text embeddings, sentiment lexicon-based features were extracted:
+- **VADER sentiment scores** (positive, negative, neutral, and compound)
+- **TextBlob polarity score**
+
+These features were used as input to the neural network.
+
+## Model
+A Multi-Layer Perceptron (MLP) was implemented using PyTorch:
+- Input layer based on sentiment features
+- One hidden layer with ReLU activation
+- Output layer with Sigmoid activation for binary classification
+- Binary Cross Entropy loss and Adam optimizer
+
+## Training and Evaluation
+The dataset was split into training, validation, and test sets.  
+Model performance was evaluated using:
+- Accuracy
+- Confusion Matrix
+- Training and Validation Loss Curves
+
+## Results
+The model achieves a reasonable accuracy given the simplicity of the feature representation. The loss curves show stable convergence, and the confusion matrix highlights the model’s ability to distinguish between positive and negative reviews.
+
+## Repository Structure
+IMDB-Sentiment-Analysis/
+│
+├── notebook(s)/ # Jupyter notebook with full implementation
+├── results/ # Confusion matrix and loss curve plots
+├── model/ # Saved trained model
+
+
+## Tools & Libraries
+- Python
+- PyTorch
+- Scikit-learn
+- NLTK (VADER)
+- TextBlob
+- Matplotlib & Seaborn
+
+## Notes
+This project was completed as part of a course assignment and demonstrates the application of sentiment lexicon features combined with a neural network for text classification.
